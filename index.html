@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happyy 20th Birthdayy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700&display=swap">
+<style>
+@font-face{font-family:'Wavea';src:url('wavea.woff2') format('woff2'),url('wavea.otf') format('opentype'),url('wavea.ttf') format('truetype');font-display:swap}
+:root{--font-display:'Wavea',Caprasimo,Georgia,serif;--bg1:#1E1233;--bg2:#3B1D4F;--lead1:#FF8A1F;--lead2:#FF4E50;--frost:#FFE8C8;--frost2:color-mix(in srgb,var(--frost) 82%,var(--lead1));--drip:var(--frost);--side1:#C2410C;--side2:#7C2D12;--accent:#F2B38C;--gold1:#FFD166;--gold2:#E0A526;--glow:#FFF3B0;--text:#FFF7EC;--btn:#2B0F05}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;color:var(--text);font-family:Figtree,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:52px 14px 96px;overflow-x:hidden}
+body.dim{background:radial-gradient(ellipse at 50% 55%,var(--bg2),color-mix(in srgb,var(--bg1) 60%,#000) 85%) fixed}
+#bunting{position:fixed;top:0;left:0;width:100%;height:38px;z-index:2}
+#banner{width:min(94vw,520px);text-align:center;min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#banner h2{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.04em;font-weight:400;font-size:clamp(28px,6vw,44px);margin:0 0 4px;line-height:1.15}
+#banner h2 .g{background:linear-gradient(90deg,var(--lead1),var(--lead2));-webkit-background-clip:text;background-clip:text;color:transparent}
+#banner h2.hero{font-size:clamp(18px,calc(min(94vw,520px)/14.5),38px)}
+#banner h2.hero .g{white-space:nowrap}
+#banner h2.hero .n{font-size:1.35em}
+#banner p{margin:0;font-size:17px;max-width:42ch}
+#banner.in>*{animation:rise .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.85)}to{opacity:1;transform:none}}
+#hold{width:min(70vw,300px);height:8px;background:rgba(255,255,255,.18);border-radius:5px;margin-top:10px;overflow:hidden;visibility:hidden}
+#hold.show{visibility:visible}
+#hold i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lead1),var(--lead2))}
+textarea{font:inherit;padding:12px 14px;border:2px solid var(--lead1);border-radius:12px;background:#fff;color:#1d1230;width:min(88vw,380px);min-height:84px;margin:10px 0 12px;resize:vertical}
+button{font:inherit;font-weight:700;background:linear-gradient(135deg,var(--lead1),var(--lead2));color:var(--btn);border:0;border-radius:12px;padding:12px 22px;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+button.small{padding:6px 12px;font-size:13px;background:rgba(255,255,255,.14);color:var(--text);border:1px solid rgba(255,255,255,.28)}
+#stage{position:relative;width:min(94vw,520px);margin-top:16px}
+#cake{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 0 24px color-mix(in srgb,var(--lead1) 40%,transparent));transition:opacity 1.2s,transform 1.2s cubic-bezier(.2,1.2,.4,1)}
+#cake.hide{opacity:0;transform:translateY(50px) scale(.9)}
+#photo{position:absolute;left:50%;top:50%;width:min(92vw,480px);height:98%;transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;transition:opacity 1s,transform 1s;z-index:2;border-radius:22px;border:6px solid var(--frost);background:linear-gradient(160deg,var(--bg2),var(--bg1));box-shadow:0 14px 44px rgba(0,0,0,.55),0 0 80px color-mix(in srgb,var(--glow) 45%,transparent);display:flex;align-items:center;justify-content:center;font-size:110px;overflow:hidden}
+#photo.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+#title{width:min(94vw,560px);text-align:center;font-family:var(--font-display);text-transform:uppercase;letter-spacing:.04em;line-height:1.12;overflow:hidden;max-height:0;opacity:0;transition:max-height .9s ease,opacity .6s;pointer-events:none;text-shadow:0 0 18px color-mix(in srgb,var(--glow) 60%,transparent)}
+#title.open{max-height:230px;opacity:1;margin-top:6px}
+#title .l1{font-size:clamp(22px,5.5vw,36px);color:var(--text)}
+#title .l2{font-size:clamp(30px,8vw,50px);color:var(--lead1)}
+.ch{display:inline-block;opacity:0;white-space:pre;animation:pop .7s cubic-bezier(.3,1.7,.5,1) forwards,wave 1.8s ease-in-out infinite;animation-delay:calc(var(--i)*70ms),calc(1.2s + var(--i)*70ms)}
+@keyframes pop{from{opacity:0;transform:translateY(50px) scale(.2) rotate(-14deg)}to{opacity:1;transform:none}}
+@keyframes wave{50%{transform:translateY(-8px) rotate(2deg)}}
+.fo{fill:url(#leadG)}.fs{fill:url(#sideG)}.fk{fill:var(--side2)}.fa{fill:var(--frost)}.fp{fill:var(--drip)}.fr{fill:var(--frost2)}.fx{fill:var(--accent)}.fc{fill:var(--frost)}
+.sk{stroke:color-mix(in srgb,var(--side1) 55%,#fff);stroke-width:1.5}.so{stroke:var(--lead1);stroke-width:1.5}.sa{stroke:var(--frost2);stroke-width:1.5}
+.flame{transform-box:fill-box;transform-origin:50% 100%;transition:opacity .35s,transform .35s}
+.flame .o{fill:var(--gold2)}.flame .m{fill:var(--gold1)}.flame .c{fill:#fffbe0}
+.flame.on{animation:flick .18s infinite alternate ease-in-out}
+.flame.off{opacity:0;transform:scale(.2)}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.92,1.08) rotate(3deg)}}
+.glow{transition:opacity .5s}.glow.off{opacity:0}
+body.dim .glow{filter:brightness(1.4)}
+.smoke{opacity:0;fill:none;stroke:#cdbfd6;stroke-width:3;stroke-linecap:round}
+.smoke.go{animation:smoke 1.8s ease-out}
+@keyframes smoke{0%{opacity:.85;transform:translateY(0)}100%{opacity:0;transform:translateY(-44px)}}
+#tw text{opacity:0;fill:var(--frost);font-size:22px}
+body.dim #tw text{animation:tw 2.2s infinite}
+@keyframes tw{50%{opacity:.95}}
+#bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:12px;font-size:14px}
+#themeName{font-weight:700}
+#meterwrap{display:none;align-items:center;gap:8px}
+#meter{width:120px;height:8px;background:rgba(255,255,255,.2);border-radius:5px;overflow:hidden}
+#meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lead1),var(--lead2))}
+#notice{max-width:520px;text-align:center;margin-top:10px;font-size:14px;color:var(--gold1);font-weight:600}
+#keys{font-size:12px;opacity:.7;margin-top:10px;text-align:center}
+#legend,#gbar,#seen{display:none}body.live #legend,body.live #gbar,body.live #seen{display:block}
+#legend{font-size:13px;text-align:center;margin-top:10px;max-width:520px}
+#gbar{width:min(70vw,260px);height:5px;background:rgba(255,255,255,.2);border-radius:4px;margin:8px auto 0;overflow:hidden}
+#gbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lead1),var(--lead2))}
+#seen{position:fixed;left:10px;bottom:10px;z-index:4;background:rgba(0,0,0,.6);color:var(--text);padding:6px 10px;border-radius:10px;font-size:12px}
+#cam{position:fixed;right:10px;bottom:10px;width:130px;border-radius:12px;border:3px solid var(--frost);transform:scaleX(-1);display:none;z-index:4}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:6}
+.bite{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.bite.in{transform:scale(1)}
+@media (prefers-reduced-motion:reduce){.flame.on,.ch{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<svg id="bunting" aria-hidden="true"><defs><pattern id="bp" width="120" height="40" patternUnits="userSpaceOnUse"><path class="fo" d="M0 0H60L30 36z"/><path class="fx" d="M60 0H120L90 36z"/></pattern></defs><rect width="100%" height="38" fill="url(#bp)"/></svg>
+<div id="banner"></div>
+<div id="title"></div>
+
+<div id="stage">
+<div id="photo"></div>
+<svg id="cake" class="hide" viewBox="0 0 480 570" role="img" aria-label="Four-tier birthday cake with candles and a number 20">
+<defs>
+  <linearGradient id="gold" x1="0" x2="1"><stop offset="0" style="stop-color:var(--gold2)"/><stop offset=".5" style="stop-color:var(--gold1)"/><stop offset="1" style="stop-color:var(--gold2)"/></linearGradient>
+  <linearGradient id="leadG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--lead1)"/><stop offset="1" style="stop-color:var(--lead2)"/></linearGradient>
+  <linearGradient id="sideG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--side1)"/><stop offset="1" style="stop-color:var(--side2)"/></linearGradient>
+  <radialGradient id="fg"><stop offset="0" style="stop-color:var(--glow);stop-opacity:.6"/><stop offset="1" style="stop-color:var(--glow);stop-opacity:0"/></radialGradient>
+  <linearGradient id="shade" x1="0" x2="1"><stop offset="0" style="stop-color:var(--side2);stop-opacity:.6"/><stop offset=".28" style="stop-color:var(--side2);stop-opacity:0"/><stop offset=".42" stop-color="#fff" stop-opacity=".2"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" style="stop-color:var(--side2);stop-opacity:.65"/></linearGradient>
+  <mask id="bm" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="570"><rect width="480" height="570" fill="#fff"/><g id="bites"></g></mask>
+</defs>
+<g id="tw"><text x="30" y="90">✦</text><text x="430" y="70">✦</text><text x="70" y="200">✦</text><text x="410" y="190">✦</text><text x="240" y="30">✦</text><text x="120" y="40">✦</text><text x="350" y="30">✦</text></g>
+<ellipse cx="240" cy="520" rx="222" ry="26" fill="#000" opacity=".14"/>
+<ellipse class="fc sa" cx="240" cy="506" rx="236" ry="38"/>
+<ellipse class="sa" cx="240" cy="506" rx="208" ry="29" fill="none" opacity=".6"/>
+<g mask="url(#bm)"><g id="body"></g></g>
+<g id="candles"></g>
+</svg>
+</div>
+
+<div id="bar">
+  <span id="meterwrap">Blow level <div id="meter"><i></i></div><input id="sens" type="range" min="10" max="120" value="55" style="width:90px;margin:0" aria-label="Blow sensitivity"></span>
+  <button id="theme" class="small">Change flame color &amp; theme</button><span id="themeName"></span>
+  <button id="voice" class="small">🔊 Voice: on</button>
+  <button id="mute" class="small" style="display:none">Mute song</button>
+</div>
+<div id="notice" role="alert"></div>
+<div id="legend">🖐️ blast crackers · ☝️ light candles · ✌️ replay song · 👍 change theme · 💨 blow candles · 😮 open mouth to eat</div><div id="gbar"><i></i></div>
+<div id="keys">Keyboard backup: W next · B blow · E bite · C theme · F confetti · S song · O candles on · X crackers</div>
+<video id="cam" playsinline muted></video><div id="seen"></div>
+<canvas id="fx"></canvas>
+
+<script type="module">
+import {GestureRecognizer, FaceLandmarker, FilesetResolver} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+/* ===== EDIT THESE ===== */
+const NAME = 'Shankar';            // the birthday person's name (animated title)
+const PHOTO_FILE = 'photo.jpg';          // his photo, shown while he makes the wish (same folder as index.html)
+const MIN_WISH_WORDS = 20;               // the wish must have at least this many words (not shown on screen)
+const WISH_SECONDS = 5;                  // how long the eyes stay closed for the wish
+const BLOW_MS = 400;                     // how long the blow must last to put the candles out
+const WEB3FORMS_KEY = '2cd3e087-cef8-4503-ae8f-3dd69b390d7d'; // free key from web3forms.com: wishes are emailed to you
+const VOICE_ON = true;                   // the page reads the instructions aloud (his eyes are closed!)
+const VOICE_LANG = 'en-US';              // voice language, e.g. 'en-US', 'en-GB', 'hi-IN', 'ta-IN'
+const VOICE_DIR = 'voice';               // folder with YOUR recorded clips: wish, open, blow, eat, end, keepclosed (.mp3/.m4a/.wav/.ogg). Missing clip = computer voice
+const CRACKER_STYLE = 'bomb';     // built-in cracker sound: 'firecracker' (rapid crackle), 'bomb' (deep boom) or 'popper' (party pop)
+const CRACKER_FILE = 'cracker.mp3';      // optional: your own cracker sound in the same folder. Missing file = built-in sound
+const SONG_FILE = 'song.mp3';            // your own song, same folder as index.html ('' = built-in tune)
+
+/* ---------- Draw the cake: 4 tiers, small on top to big at the bottom ---------- */
+const tiers = [[210,45,418,66,'',12],[175,38,356,62,'',11],[140,31,294,62,'',10],[105,24,232,62,'',8]]; // rx, ry, top y, height, -, rosette size (bottom first)
+const band = (rx, ry, ya, yb, cls, grow = 0) => { const r = rx + grow, x0 = 240 - r, x1 = 240 + r; return `<path class="${cls}" d="M${x0} ${ya}L${x0} ${yb}A${r} ${ry} 0 0 0 ${x1} ${yb}L${x1} ${ya}A${r} ${ry} 0 0 1 ${x0} ${ya}Z"/>`; };
+const ro = (x, y, r) => `<g><circle class="fr so" cx="${x}" cy="${y}" r="${r}"/><circle class="so" fill="none" cx="${x}" cy="${y}" r="${r*.6}" opacity=".6"/><circle class="fc" cx="${x-r*.15}" cy="${y-r*.2}" r="${r*.28}"/></g>`;
+const bow = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path class="fx sk" d="M0 0C-34-30-52-6-40 14C-30 28-10 14 0 0Z"/><path class="fx sk" d="M0 0C34-30 52-6 40 14C30 28 10 14 0 0Z"/><path class="fx sk" d="M0 4L-18 40L-6 34L2 46Z"/><path class="fx sk" d="M0 4L18 40L6 34L-2 46Z"/><circle class="fx sk" r="8"/></g>`;
+let b = '';
+tiers.forEach(([rx, ry, y, h, , rr], n) => {
+  const yb = y + h;
+  b += band(rx, ry, y, yb, 'fs sk');                                                                          // tier body (lead color)
+  b += band(rx, ry, y + h*.8, yb, 'fk sk');                                                                   // depth band at the base
+  b += band(rx, ry, y + h*.3, y + h*.52, 'fx sk');                                                            // accent ribbon
+  b += `<path d="M${240-rx} ${y}V${yb}A${rx} ${ry} 0 0 0 ${240+rx} ${yb}V${y}Z" fill="url(#shade)"/>`;
+  b += band(rx, ry, y, y + 13, 'fa sk', 2);                                                                   // frosting lip
+  for(let x = 240 - rx + 22; x <= 240 + rx - 22; x += 30){ const yy = y + ry*Math.sqrt(1 - ((x-240)/rx)**2); b += `<rect class="fp" x="${x-7}" y="${yy+6}" width="14" height="${12 + ((x*7) % 16)}" rx="7"/>`; }
+  b += `<ellipse class="fa sk" cx="240" cy="${y}" rx="${rx}" ry="${ry}"/>`;
+  const R = rx - rr - 4, N = Math.round(2*Math.PI*R/(rr*2.2)), ring = [];
+  for(let k = 0; k < N; k++){ const a = k/N*Math.PI*2; ring.push([240 + R*Math.cos(a), y + R*ry/rx*Math.sin(a)]); }
+  ring.sort((p, q) => p[1]-q[1]).forEach(p => b += ro(p[0], p[1], rr));
+  for(let a = .04; a < Math.PI; a += n < 2 ? .12 : .16) b += `<circle class="fc sa" cx="${240+rx*Math.cos(a)}" cy="${yb+ry*.94*Math.sin(a)}" r="4.5"/>`;
+  if(n === 0) b += bow(240, y + h*.41 + ry, .95); if(n === 2) b += bow(240, y + h*.41 + ry, .75);
+});
+$('#body').innerHTML = b;
+
+/* candles: 9 flames */
+const C = $('#candles'); const flames = [], glows = [], smokes = [];
+const straight = x => `<rect x="${x-5}" y="128" width="10" height="116" rx="3" fill="url(#gold)"/><path d="M${x-5} 146l10 8M${x-5} 168l10 8M${x-5} 190l10 8M${x-5} 212l10 8" stroke="#8A5230" stroke-width="2" opacity=".5"/>`;
+const shortC = x => `<rect class="fx sk" x="${x-5}" y="238" width="10" height="74" rx="3"/><path d="M${x-5} 254l10 8M${x-5} 274l10 8M${x-5} 294l10 8" stroke="#fff" stroke-width="2" opacity=".6"/>`;
+const spiral = x => { let d = `M${x} 248`; for(let i = 1; i <= 30; i++) d += `L${x+7*Math.sin(i*.9)} ${248-i*2.77}`; return `<path d="${d}" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>`; };
+const star = (cx, cy, R, r) => { let p = ''; for(let i = 0; i < 10; i++){ const a = -Math.PI/2 + i*Math.PI/5, k = i%2 ? r : R; p += `${cx+k*Math.cos(a)},${cy+k*Math.sin(a)} `; } return `<polygon points="${p}" style="fill:url(#gold);stroke:var(--side2);stroke-width:1.5"/>`; };
+let svg = shortC(118) + shortC(362) + straight(160) + straight(320) + spiral(182) + spiral(298);
+svg += `<rect x="238" y="100" width="4" height="136" fill="url(#gold)"/>` + star(240, 96, 30, 13);
+svg += `<text class="fo" x="240" y="254" font-family="Wavea,Caprasimo,Georgia,serif" font-size="66" text-anchor="middle" style="letter-spacing:-5px;stroke:var(--frost);stroke-width:5;paint-order:stroke">20</text>`;
+[[160,124,1],[182,165,.95],[240,64,1.1],[298,165,.95],[320,124,1],[225,203,.7],[255,203,.7],[118,232,.8],[362,232,.8]].forEach(([x, y, s]) => {
+  svg += `<g><circle class="glow" cx="${x}" cy="${y-18*s}" r="${40*s}" fill="url(#fg)"/><g transform="translate(${x} ${y}) scale(${s})"><g class="flame on"><path class="o" d="M0 -36c10 13 12 24 0 36-12-12-10-23 0-36z"/><path class="m" d="M0 -27c7 9 8 17 0 26-8-9-7-17 0-26z"/><path class="c" d="M0 -14c3.5 4 3.5 9 0 13-3.5-4-3.5-9 0-13z"/></g></g><path class="smoke" d="M${x} ${y} c-8-12 8-20 0-34"/></g>`;
+});
+C.innerHTML = svg;
+C.querySelectorAll('.flame').forEach(f => flames.push(f));
+C.querySelectorAll('.glow').forEach(f => glows.push(f));
+C.querySelectorAll('.smoke').forEach(f => smokes.push(f));
+flames.forEach((f, i) => f.style.animationDelay = (i*.04) + 's');
+
+let lit = true;
+function candlesOff(){
+  if(!lit) return; lit = false;
+  flames.forEach(f => {f.classList.remove('on'); f.classList.add('off')});
+  glows.forEach(g => g.classList.add('off'));
+  smokes.forEach(s => {s.classList.remove('go'); void s.getBBox(); s.classList.add('go')});
+}
+function candlesOn(){
+  lit = true;
+  flames.forEach(f => {f.classList.remove('off'); f.classList.add('on')});
+  glows.forEach(g => g.classList.remove('off'));
+}
+/* ---------- Themes: flame color changes the whole party ---------- */
+// bg1/bg2 = page gradient, lead1/lead2 = lead gradient (buttons, bunting, "20"), frost = icing, drip = drip color (optional),
+// side1/side2 = cake sides gradient, accent = ribbons and bows, gold1/gold2 = metallic gold, glow = flame glow, text, btn = button text
+const THEMES = [
+  {name:'Golden Hour Gala',       bg1:'#1E1233', bg2:'#3B1D4F', lead1:'#FF8A1F', lead2:'#FF4E50', frost:'#FFE8C8', side1:'#C2410C', side2:'#7C2D12', accent:'#F2B38C', gold1:'#FFD166', gold2:'#E0A526', glow:'#FFF3B0', text:'#FFF7EC', btn:'#2B0F05'},
+  {name:'Enchanted Emerald',      bg1:'#062C23', bg2:'#0B4F3F', lead1:'#10B981', lead2:'#047857', frost:'#FFF8E7', side1:'#059669', side2:'#064E3B', accent:'#FF9EAA', gold1:'#F7D060', gold2:'#D4A017', glow:'#FFE08A', text:'#F6FFF8', btn:'#FFFFFF'},
+  {name:'Royal Midnight Sparkle', bg1:'#0A1128', bg2:'#14235A', lead1:'#3B82F6', lead2:'#1E3A8A', frost:'#FFFFFF', frost2:'#CFE8FF', drip:'#CFE8FF', side1:'#2563EB', side2:'#172554', accent:'#22D3EE', gold1:'#FFD54A', gold2:'#E0A100', glow:'#FFB703', text:'#F2F7FF', btn:'#FFFFFF'},
+  {name:'Galaxy Candy',           bg1:'#1A0B2E', bg2:'#2D1458', lead1:'#8B5CF6', lead2:'#5B21B6', frost:'#FFB8DE', side1:'#7C3AED', side2:'#2E1065', accent:'#22E4D0', gold1:'#FFD166', gold2:'#E5A91F', glow:'#FF8FD0', text:'#FBF5FF', btn:'#FFFFFF'}
+];
+let themeIdx = 0, T = THEMES[0], PAL = [];
+function applyTheme(i){
+  themeIdx = (i + THEMES.length) % THEMES.length; T = THEMES[themeIdx];
+  const st = document.documentElement.style;
+  ['bg1','bg2','lead1','lead2','frost','side1','side2','accent','gold1','gold2','glow','text','btn'].forEach(k => st.setProperty('--' + k, T[k]));
+  ['frost2','drip'].forEach(k => T[k] ? st.setProperty('--' + k, T[k]) : st.removeProperty('--' + k));
+  PAL = [T.lead1, T.lead2, T.accent, T.frost, T.gold1, T.gold2, T.glow];
+  const n = $('#themeName'); if(n) n.textContent = T.name;
+}
+const changeColor = () => applyTheme(themeIdx + 1);
+
+/* ---------- Bites ---------- */
+const bitePos = [[395,470,48],[85,470,48],[240,528,56],[345,392,38],[135,392,38],[240,345,40]];
+let bites = 0;
+function bite(){
+  if(step !== 4 || bites >= bitePos.length) return;
+  const [x, y, r] = bitePos[bites++];
+  const c = document.createElementNS(NS, 'circle');
+  c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r); c.setAttribute('fill', '#000'); c.setAttribute('class', 'bite');
+  $('#bites').appendChild(c); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('in')));
+  const bb = $('#stage').getBoundingClientRect(), k = bb.width/480;
+  burst(26, bb.left + x*k, bb.top + y*k, 'crumb'); burst(14, bb.left + x*k, bb.top + y*k, 'L');
+  if(bites >= bitePos.length){ setTimeout(() => { setStep(5); popConfetti(); }, 900); } else setStep(4);
+}
+
+/* ---------- Song: your mp3 (SONG_FILE) or the built-in tune ---------- */
+let actx, master, singing = false, muted = false, songEl = null, songId = 0;
+const ac = () => actx || (actx = new (window.AudioContext || window.webkitAudioContext)());
+const fq = n => 261.63 * Math.pow(2, n/12);
+const tune = [[7,.75],[7,.25],[9,1],[7,1],[12,1],[11,2],[7,.75],[7,.25],[9,1],[7,1],[14,1],[12,2],[7,.75],[7,.25],[19,1],[16,1],[12,1],[11,1],[9,1],[17,.75],[17,.25],[16,1],[12,1],[14,1],[12,2]];
+function synthSong(){
+  if(singing) return; const id = ++songId; singing = true;
+  const a = ac(); master = a.createGain(); master.gain.value = muted ? 0 : 1; master.connect(a.destination);
+  (function sing(){
+    if(!singing || id !== songId) return;
+    const beat = .4; let t = a.currentTime + .05;
+    tune.forEach(([n, bt]) => {
+      [[n,'triangle',.22],[n-12,'sine',.12]].forEach(([nn, type, vol]) => {
+        const o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.value = fq(nn);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t+.02); g.gain.exponentialRampToValueAtTime(.001, t + bt*beat*.95);
+        o.connect(g).connect(master); o.start(t); o.stop(t + bt*beat);
+      });
+      t += bt*beat;
+    });
+    setTimeout(sing, (t - a.currentTime) * 1000 + 600);
+  })();
+}
+function prepSong(){ if(SONG_FILE && !songEl){ songEl = new Audio(SONG_FILE); songEl.loop = true; songEl.preload = 'auto'; songEl.onerror = () => { songEl = null; }; } }
+function stopSong(){ singing = false; songId++; if(master) master.gain.value = 0; if(songEl) songEl.pause(); }
+function startSong(){
+  stopSong(); $('#mute').style.display = '';
+  prepSong();
+  if(!songEl) return synthSong();
+  songEl.muted = muted; songEl.currentTime = 0;
+  songEl.play().catch(() => { songEl = null; synthSong(); });
+}
+$('#mute').onclick = e => { muted = !muted; if(master) master.gain.value = muted ? 0 : 1; if(songEl) songEl.muted = muted; e.target.textContent = muted ? 'Unmute song' : 'Mute song'; };
+
+/* ---------- Confetti, streamers, crumbs ---------- */
+const cv = $('#fx'), cx = cv.getContext('2d'); let parts = [], raf = 0;
+const size = () => {cv.width = innerWidth; cv.height = innerHeight}; size(); addEventListener('resize', size);
+function burst(n, x, y, kind){
+  for(let i = 0; i < n; i++){
+    if(kind === 'crumb') parts.push({t:'c', x, y, vx:(Math.random()-.5)*8, vy:-Math.random()*7, w:3+Math.random()*3, rot:0, vr:0, col:[T.frost,T.side1,T.side2][i%3], g:.45, life:60});
+    else { const left = kind === 'L'; const rb = Math.random() < .4;
+      parts.push({t:rb?'r':'c', x, y, vx:(kind === 'C' ? (Math.random()-.5)*18 : (left?1:-1)*(4+Math.random()*10)), vy:-(14+Math.random()*14), w:5+Math.random()*6, rot:Math.random()*6, vr:(Math.random()-.5)*.4, col:PAL[i%6], g:.35, ph:Math.random()*6, len:6+Math.random()*4}); }
+  }
+  if(!raf) raf = requestAnimationFrame(tick);
+}
+function popConfetti(){
+  burst(70, -10, innerHeight, 'L'); burst(70, innerWidth+10, innerHeight, 'R');
+  setTimeout(() => { burst(50, -10, innerHeight*.8, 'L'); burst(50, innerWidth+10, innerHeight*.8, 'R'); }, 450);
+  for(let i = 0; i < 60; i++) parts.push({t:i%3?'c':'r', x:Math.random()*innerWidth, y:-30-Math.random()*300, vx:(Math.random()-.5)*2, vy:1+Math.random()*3, w:5+Math.random()*5, rot:Math.random()*6, vr:(Math.random()-.5)*.3, col:PAL[i%6], g:.02, ph:Math.random()*6, len:6+Math.random()*4});
+}
+let crackerEl = null;
+if(CRACKER_FILE){ const a = new Audio(CRACKER_FILE); a.preload = 'auto'; a.addEventListener('canplay', () => { crackerEl = a; }, {once:true}); }
+function noiseBuf(a, sec, pw){ const len = Math.floor(a.sampleRate*sec), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0); for(let i = 0; i < len; i++) d[i] = (Math.random()*2 - 1) * Math.pow(1 - i/len, pw); return buf; }
+function playBuf(a, buf, vol, t, lowpass){
+  const src = a.createBufferSource(), g = a.createGain(); src.buffer = buf; g.gain.value = muted ? 0 : vol;
+  let node = src; if(lowpass){ const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lowpass; src.connect(f); node = f; }
+  node.connect(g).connect(a.destination); src.start(t);
+}
+function crack(style){
+  const a = ac(); if(a.resume) a.resume(); const t = a.currentTime;
+  if(style === 'bomb'){
+    playBuf(a, noiseBuf(a, .5, 3), 1, t, 900); playBuf(a, noiseBuf(a, .05, 2), .8, t);
+    const o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(30, t + .35);
+    g.gain.setValueAtTime(muted ? 0 : .9, t); g.gain.exponentialRampToValueAtTime(.001, t + .4); o.connect(g).connect(a.destination); o.start(t); o.stop(t + .45);
+  } else if(style === 'firecracker'){
+    let tt = t; for(let i = 0; i < 16; i++){ playBuf(a, noiseBuf(a, .04, 3), .3 + Math.random()*.3, tt); tt += .03 + Math.random()*.09; }
+    playBuf(a, noiseBuf(a, .25, 3), .6, tt, 1500);
+  } else playBuf(a, noiseBuf(a, .14, 4), .7, t);
+}
+function blastCrackers(){
+  if(crackerEl){ crackerEl.muted = muted; crackerEl.currentTime = 0; crackerEl.play().catch(() => { crackerEl = null; }); }
+  [[0,'L'],[200,'C'],[400,'R'],[650,'C']].forEach(([t, k]) => setTimeout(() => { if(!crackerEl) crack(CRACKER_STYLE); burst(55, k === 'L' ? -10 : k === 'R' ? innerWidth + 10 : innerWidth/2, innerHeight, k); }, t));
+}
+function tick(){
+  cx.clearRect(0, 0, cv.width, cv.height);
+  parts.forEach(p => {
+    p.vy += p.g; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.vx *= .985;
+    if(p.t !== 'c' || p.life === undefined){ if(p.vy > 5) p.vy *= .94; p.vx += Math.sin(p.ph = (p.ph||0) + .08) * .15; }
+    if(p.life !== undefined) p.life--;
+    cx.fillStyle = cx.strokeStyle = p.col;
+    if(p.t === 'r'){ cx.lineWidth = 5; cx.beginPath(); for(let k = 0; k <= p.len; k++){ const px = p.x + Math.sin(p.ph*2 + k*.7)*9, py = p.y + k*7; k ? cx.lineTo(px, py) : cx.moveTo(px, py); } cx.stroke(); }
+    else { cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.fillRect(-p.w, -p.w/2, p.w*2, p.w); cx.restore(); }
+  });
+  parts = parts.filter(p => p.y < cv.height + 90 && (p.life === undefined || p.life > 0));
+  raf = parts.length ? requestAnimationFrame(tick) : 0;
+}
+
+/* ---------- Title text ---------- */
+function showTitle(){
+  const el = $('#title'); let i = 0;
+  const line = (txt, cls) => `<div class="${cls}">` + [...txt].map(ch => `<span class="ch" style="--i:${i++}">${ch}</span>`).join('') + '</div>';
+  el.innerHTML = line('Happyyy Birthdayyy', 'l1') + line(NAME + '!', 'l2'); el.classList.add('open');
+}
+const hideTitle = () => { const t = $('#title'); t.classList.remove('open'); t.innerHTML = ''; };
+
+/* ---------- Voice instructions: YOUR recorded clips first, computer voice as backup ---------- */
+let voiceOn = VOICE_ON, spokenStep = -1, voiceBusy = false, clipNow = null;
+const SAY = {
+  1: `Close your eyes and make a wish. Keep them closed for ${WISH_SECONDS} seconds.`,
+  2: 'Your wish is made. Now, open your eyes.',
+  3: 'Take a deep breath, and blow out the candles.',
+  4: `Hooray! Happy birthday ${NAME}! Now open your mouth wide, and eat the cake.`,
+  5: `Happy twentieth birthday ${NAME}! May your wish come true.`
+};
+const VKEY = {1:'wish', 2:'open', 3:'blow', 4:'eat', 5:'end'};
+const clips = {};
+function loadClip(name){
+  return new Promise(res => {
+    const exts = ['mp3', 'm4a', 'wav', 'ogg']; let i = 0;
+    const next = () => { if(i >= exts.length) return res(null); const a = new Audio(`${VOICE_DIR}/${name}.${exts[i++]}`); a.preload = 'auto'; a.addEventListener('canplay', () => res(a), {once:true}); a.addEventListener('error', next, {once:true}); };
+    next();
+  });
+}
+['wish', 'open', 'blow', 'eat', 'end', 'keepclosed'].forEach(n => loadClip(n).then(a => { if(a) clips[n] = a; }));
+const duck = on => { if(songEl) songEl.volume = on ? .3 : 1; if(master && singing && !muted) master.gain.value = on ? .35 : 1; };
+function stopVoice(){ if(clipNow){ const c = clipNow; clipNow = null; c.pause(); } voiceBusy = false; duck(false); if('speechSynthesis' in window) speechSynthesis.cancel(); }
+function ttsSpeak(text){
+  if(!('speechSynthesis' in window)) return;
+  const ss = window.speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text), vs = ss.getVoices();
+  u.voice = vs.find(v => v.lang === VOICE_LANG) || vs.find(v => v.lang.startsWith(VOICE_LANG.slice(0, 2))) || vs.find(v => v.lang.startsWith('en')) || null;
+  u.lang = VOICE_LANG; u.rate = .95; u.pitch = 1.05;
+  ss.speak(u);
+}
+function speak(text, key){
+  if(!voiceOn) return;
+  stopVoice();
+  const a = key && clips[key];
+  if(!a) return ttsSpeak(text);
+  clipNow = a; voiceBusy = true; duck(true); a.currentTime = 0;
+  a.onended = () => { voiceBusy = false; duck(false); };
+  a.play().catch(() => { voiceBusy = false; duck(false); ttsSpeak(text); });
+}
+if('speechSynthesis' in window) speechSynthesis.getVoices();
+
+/* ---------- Guided steps ---------- */
+let step = 0, stepAt = 0, wishText = '';
+const h2 = t => { const m = t.match(/^(.*?)\s*(\p{Extended_Pictographic}.*)$/u); return m ? `<span class="g">${m[1]}</span> <span class="em">${m[2]}</span>` : `<span class="g">${t}</span>`; };
+const ban = $('#banner'), cake = $('#cake');
+function setStep(n){
+  step = n; stepAt = performance.now(); document.body.classList.toggle('dim', n >= 1 && n <= 3);
+  const msg = {
+    1:['Make a wish ✨', `Close your eyes for ${WISH_SECONDS} seconds and think of your wish.`, true],
+    2:['Wish made! 🌟', 'Now open your eyes…'],
+    3:['Blow! 💨', 'Take a deep breath and blow out the candles.'],
+    4:['Open wide 🍰', `Open your mouth to take a bite (or tap the cake). Bite ${bites} of ${bitePos.length}.`],
+    5:[`Happy 20th, ${NAME}! 🧡`, 'May your wish come true. Enjoy your day!']
+  }[n];
+  ban.innerHTML = `<h2>${h2(msg[0])}</h2><p>${msg[1]}</p><div id="hold" class="${msg[2] ? 'show' : ''}"><i></i></div>`;
+  ban.classList.remove('in'); void ban.offsetWidth; ban.classList.add('in');
+  $('#meterwrap').style.display = n === 3 ? 'flex' : 'none';
+  $('#photo').classList.toggle('show', n <= 2);
+  if(n !== spokenStep){ spokenStep = n; speak(SAY[n], VKEY[n]); }
+}
+let wishMs = 0, wishDone = false, openMs = 0, hinted = false, closedAt = 0;
+function startWish(){
+  wishMs = 0; wishDone = false; openMs = 0; hinted = false; closedAt = 0; setStep(1);
+  if(!face){ setTimeout(() => step === 1 && wishComplete(), WISH_SECONDS*1000); setTimeout(() => step === 2 && showCake(), WISH_SECONDS*1000 + 2500); }
+}
+function wishComplete(){ if(step !== 1) return; wishDone = true; openMs = 0; setStep(2); }
+function showCake(){ if(step !== 2) return; cake.classList.remove('hide'); candlesOn(); setStep(3); }
+function blown(){
+  if(step === 3){ candlesOff(); startSong(); popConfetti(); showTitle(); setStep(4); setTimeout(() => step === 4 && popConfetti(), 4500); }
+  else if(step >= 4 && lit){ candlesOff(); popConfetti(); }
+}
+
+/* ---------- Blow detection ---------- */
+let analyser, freq, blowStart = 0; const meter = $('#meter i'), sens = $('#sens');
+async function startMic(){
+  const st = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
+  const a = ac(); analyser = a.createAnalyser(); analyser.fftSize = 1024; analyser.smoothingTimeConstant = .6;
+  a.createMediaStreamSource(st).connect(analyser); freq = new Uint8Array(analyser.frequencyBinCount);
+}
+function checkBlow(now){
+  if(!analyser) return;
+  analyser.getByteFrequencyData(freq);
+  const hz = ac().sampleRate / analyser.fftSize, lo = Math.floor(500/hz), hi = Math.floor(1500/hz);
+  let low = 0, high = 0;
+  for(let i = 1; i <= lo; i++) low += freq[i]; low /= lo;
+  for(let i = hi; i < hi+20; i++) high += freq[i]; high /= 20;
+  meter.style.width = Math.min(100, low/1.6) + '%';
+  const blowing = low > +sens.value && low > high*1.3;
+  const talking = voiceBusy || ('speechSynthesis' in window && speechSynthesis.speaking);
+  if(blowing && !talking){ if(!blowStart) blowStart = now; if(now - blowStart > BLOW_MS) blown(); } else blowStart = 0;
+  const lean = blowing && lit ? Math.min(14, (now - blowStart)/40) : 0;
+  flames.forEach(f => f.style.translate = `${lean}px 0`);
+}
+
+/* ---------- Hand gestures ---------- */
+const HOLD_MS = 600;
+const GEST = {
+  Open_Palm:   ['🖐️', 'Open palm',   () => step >= 3 && blastCrackers()],
+  Pointing_Up: ['☝️', 'Pointing up', () => step >= 3 && !lit && candlesOn()],
+  Victory:     ['✌️', 'Peace sign',  () => step >= 3 && startSong()],
+  Thumb_Up:    ['👍', 'Thumbs up',   changeColor]
+};
+function classify(lm){   // backup detector from the 21 hand landmarks
+  const d = k => Math.hypot(lm[k].x - lm[0].x, lm[k].y - lm[0].y), ext = (t, p) => d(t) > d(p) * 1.12;
+  const i = ext(8,6), m = ext(12,10), r = ext(16,14), p = ext(20,18);
+  if(i && !m && !r && !p && lm[8].y < lm[6].y) return 'Pointing_Up';
+  if(i && m && !r && !p) return 'Victory';
+  if(i && m && r && p) return 'Open_Palm';
+  if(!i && !m && !r && !p && lm[4].y < lm[3].y && lm[3].y < lm[2].y && lm[4].y < lm[5].y) return 'Thumb_Up';
+  return '';
+}
+let gCur = '', gSince = 0, gFired = false, gSeen = 0;
+function onGesture(name, now){
+  if(name) gSeen = now;
+  if(name !== gCur){
+    if(!name && now - gSeen < 250) return;           // ignore brief dropouts
+    gCur = name; gSince = now; gFired = false;
+  }
+  const g = GEST[gCur], bar = $('#gbar i');
+  if(!g){ bar.style.width = '0'; return; }
+  const p = Math.min(1, (now - gSince) / HOLD_MS); bar.style.width = (gFired ? 100 : p*100) + '%';
+  if(!gFired && p >= 1){ gFired = true; g[2](); }
+}
+
+/* ---------- Face + hand tracking loop ---------- */
+let hands, face, mouthOpen = false, armed = false, openAt = 0, lastBite = 0, vidN = 0, lastVid = -1, lastFaceT = 0, faceSeenAt = performance.now(), seenT = 0;
+const info = {eyes:false, jaw:0}, cam = $('#cam');
+function loop(){
+  const now = performance.now();
+  checkBlow(now);
+  if(cam.readyState >= 2 && cam.currentTime !== lastVid){
+    lastVid = cam.currentTime; vidN++;
+    if(face && vidN % 2 === 0){
+      const r = face.detectForVideo(cam, now), cats = r.faceBlendshapes && r.faceBlendshapes[0] && r.faceBlendshapes[0].categories;
+      const fdt = Math.min(200, now - (lastFaceT || now)); lastFaceT = now;
+      if(cats){
+        const bs = {}; cats.forEach(c => bs[c.categoryName] = c.score);
+        const eyes = (bs.eyeBlinkLeft + bs.eyeBlinkRight)/2 > .45, jaw = bs.jawOpen;
+        info.eyes = eyes; info.jaw = jaw; faceSeenAt = now;
+        if(step === 1){
+          const bar = $('#hold i');
+          if(eyes){ openMs = 0; if(!closedAt) closedAt = now; const el = now - closedAt; if(bar) bar.style.width = Math.min(100, el/(WISH_SECONDS*10)) + '%'; if(el >= WISH_SECONDS*1000) wishComplete(); }
+          else { openMs += fdt; if(openMs > 350 && closedAt){ closedAt = 0; if(bar) bar.style.width = '0'; const p = $('#banner p'); if(p) p.textContent = `Keep your eyes closed for ${WISH_SECONDS} seconds, then open them.`; speak('Keep your eyes closed for ' + WISH_SECONDS + ' seconds, then open them.', 'keepclosed'); } }
+        } else if(step === 2){ openMs = eyes ? 0 : openMs + fdt; if(openMs > 350) showCake(); }
+        else if(step === 4 && now - stepAt > 1500){
+          if(jaw > .3){
+            if(!mouthOpen){ mouthOpen = true; openAt = now; armed = true; }
+            if(armed && now - openAt > 150 && now - lastBite > 500){ armed = false; lastBite = now; bite(); }
+          } else if(jaw < .15){ mouthOpen = false; armed = false; }
+        }
+      } else if(step === 1 && !hinted && now - faceSeenAt > 6000){ hinted = true; const p = $('#banner p'); if(p) p.textContent = "I can't see your face. Look at the camera, or press W."; speak("I can't see your face. Please look at the camera."); }
+    }
+    if(hands && vidN % 2 === 1){
+      const r = hands.recognizeForVideo(cam, now), top = r.gestures && r.gestures[0] && r.gestures[0][0], lm = r.landmarks && r.landmarks[0];
+      const cat = top && top.score > .5 ? top.categoryName : '';
+      onGesture(GEST[cat] ? cat : (lm ? classify(lm) : ''), now);
+    }
+  }
+  if(now - seenT > 150){ seenT = now; const g = GEST[gCur]; $('#seen').textContent = `${g ? g[0] + ' ' + g[1] : '✋ no gesture'} · ${info.eyes ? '😌 eyes closed' : '👀 eyes open'} · ${info.jaw > .3 ? '😮 mouth open' : '🙂 mouth closed'}`; }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- Wish + start ---------- */
+async function sendWish(text){
+  if(!text) return;
+  if(WEB3FORMS_KEY.startsWith('PASTE')){ console.warn('Wish not sent: add your Web3Forms key.', text); return; }
+  try {
+    await fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
+      body: JSON.stringify({access_key: WEB3FORMS_KEY, subject: `🎂 ${NAME}'s birthday wish`, from_name: NAME, message: text})});
+  } catch(e){ console.warn('Wish not sent', e); }
+}
+ban.innerHTML = `<h2 class="hero"><span class="g">Happyy 20th Birthdayy</span><br><span class="g n">${NAME}!</span></h2><p>Write your wish, then press the button.</p><textarea id="wish" maxlength="500" placeholder="I wish…" aria-label="Your wish"></textarea><button id="start" disabled>Make my wish ✨</button><p id="wishhint" style="font-size:14px;opacity:.8;margin-top:8px">✍️ Write your wish above to continue</p>`;
+ban.classList.add('in');
+const ph = $('#photo'); ph.classList.add('show');
+if(PHOTO_FILE){ const im = new Image(); im.alt = `${NAME}`; im.onload = () => { ph.textContent = ''; ph.appendChild(im); }; im.onerror = () => { ph.textContent = '✨'; }; im.src = PHOTO_FILE; } else ph.textContent = '✨';
+const note = m => $('#notice').textContent = m || '';
+const wishBox = $('#wish'), startBtn = $('#start'), wishHint = $('#wishhint');
+const wordCount = t => t.trim().split(/\s+/).filter(Boolean).length;
+wishBox.addEventListener('input', () => { const ok = wordCount(wishBox.value) >= MIN_WISH_WORDS; startBtn.disabled = !ok; wishHint.style.visibility = ok ? 'hidden' : 'visible'; });
+$('#start').onclick = async () => {
+  if(!window.isSecureContext || !navigator.mediaDevices){
+    note('⚠️ The camera and mic only work on a secure page. Open http://localhost:8000 (not 0.0.0.0) or your https:// link, then try again.'); return;
+  }
+  wishText = $('#wish').value.trim();
+  if(wordCount(wishText) < MIN_WISH_WORDS){ note('✍️ Please write your wish first.'); $('#wish').focus(); return; }
+  note(''); sendWish(wishText);
+  const btn = $('#start'); btn.disabled = true; btn.textContent = 'Loading…';
+  prepSong();
+  try { await startMic(); } catch(e){ console.warn('mic blocked', e); note('🎤 Mic is blocked or missing. Click the 🔒 icon next to the address, allow the microphone, and reload. (You can press B to blow instead.)'); }
+  try {
+    const fs = await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+    const base = 'https://storage.googleapis.com/mediapipe-models/';
+    const mk = async (Cls, path, extra) => { for(const delegate of ['GPU','CPU']){ try { return await Cls.createFromOptions(fs, {baseOptions:{modelAssetPath: base + path, delegate}, runningMode:'VIDEO', ...extra}); } catch(e){ console.warn(delegate, e); } } return null; };
+    [hands, face] = await Promise.all([
+      mk(GestureRecognizer, 'gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task', {numHands:1}),
+      mk(FaceLandmarker, 'face_landmarker/face_landmarker/float16/1/face_landmarker.task', {outputFaceBlendshapes:true, numFaces:1})]);
+    cam.srcObject = await navigator.mediaDevices.getUserMedia({video:{width:640, height:480, facingMode:'user'}});
+    await cam.play(); cam.style.display = 'block';
+  } catch(e){ console.warn(e); note('📷 The camera or the hand/face models did not start. Allow the camera (🔒 icon next to the address) and reload. Keys still work: W, E, X, O.'); }
+  document.body.classList.add('live'); faceSeenAt = performance.now(); startWish();
+};
+$('#stage').addEventListener('click', () => step === 4 && bite());
+applyTheme(0);
+$('#theme').onclick = changeColor;
+const vb = $('#voice'); if(!('speechSynthesis' in window)) vb.style.display = 'none';
+const vLabel = () => vb.textContent = voiceOn ? '🔊 Voice: on' : '🔇 Voice: off'; vLabel();
+vb.onclick = () => { voiceOn = !voiceOn; if(!voiceOn) stopVoice(); vLabel(); };
+requestAnimationFrame(loop);
+addEventListener('keydown', e => {
+  if(e.target.tagName === 'TEXTAREA') return;
+  const k = e.key.toLowerCase();
+  if(k === 'w'){ step === 1 ? wishComplete() : step === 2 && showCake(); }
+  else if(k === 'b') blown(); else if(k === 'e') bite();
+  else if(k === 'c') changeColor();
+  else if(k === 'f' && step >= 3) popConfetti(); else if(k === 's' && step >= 3) startSong(); else if(k === 'o') GEST.Pointing_Up[2](); else if(k === 'x' && step >= 3) blastCrackers();
+});
+</script>
+</body>
+</html>
