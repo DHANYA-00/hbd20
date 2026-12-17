@@ -65,7 +65,7 @@ body.dim #tw text{animation:tw 2.2s infinite}
 #meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lead1),var(--lead2))}
 #notice{max-width:520px;text-align:center;margin-top:10px;font-size:14px;color:var(--gold1);font-weight:600}
 #keys{font-size:12px;opacity:.7;margin-top:10px;text-align:center}
-#legend,#gbar,#seen{display:none}body.live #legend,body.live #gbar,body.live #seen{display:block}
+#bar,#legend,#gbar,#seen,#keys{display:none}body.cakeon #legend,body.cakeon #gbar,body.cakeon #seen,body.cakeon #keys{display:block}body.cakeon #bar{display:flex}
 #legend{font-size:13px;text-align:center;margin-top:10px;max-width:520px}
 #gbar{width:min(70vw,260px);height:5px;background:rgba(255,255,255,.2);border-radius:4px;margin:8px auto 0;overflow:hidden}
 #gbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lead1),var(--lead2))}
@@ -103,9 +103,10 @@ body.dim #tw text{animation:tw 2.2s infinite}
 </div>
 
 <div id="bar">
-  <span id="meterwrap">Blow level <div id="meter"><i></i></div><input id="sens" type="range" min="10" max="120" value="55" style="width:90px;margin:0" aria-label="Blow sensitivity"></span>
+  <span id="meterwrap">Blow level <div id="meter"><i></i></div><input id="sens" type="range" min="20" max="110" value="50" style="width:90px;margin:0" aria-label="Blow sensitivity"></span>
   <button id="theme" class="small">Change flame color &amp; theme</button><span id="themeName"></span>
   <button id="voice" class="small">🔊 Voice: on</button>
+  <button id="relight" class="small" style="display:none">🕯️ Light candles</button>
   <button id="mute" class="small" style="display:none">Mute song</button>
 </div>
 <div id="notice" role="alert"></div>
@@ -123,7 +124,7 @@ const NAME = 'Shankar';            // the birthday person's name (animated title
 const PHOTO_FILE = 'photo.jpg';          // his photo, shown while he makes the wish (same folder as index.html)
 const MIN_WISH_WORDS = 20;               // the wish must have at least this many words (not shown on screen)
 const WISH_SECONDS = 5;                  // how long the eyes stay closed for the wish
-const BLOW_MS = 400;                     // how long the blow must last to put the candles out
+const BLOW_MS = 500;                     // how long the blow must last to put the candles out
 const WEB3FORMS_KEY = '2cd3e087-cef8-4503-ae8f-3dd69b390d7d'; // free key from web3forms.com: wishes are emailed to you
 const VOICE_ON = true;                   // the page reads the instructions aloud (his eyes are closed!)
 const VOICE_LANG = 'en-US';              // voice language, e.g. 'en-US', 'en-GB', 'hi-IN', 'ta-IN'
@@ -173,15 +174,15 @@ C.querySelectorAll('.glow').forEach(f => glows.push(f));
 C.querySelectorAll('.smoke').forEach(f => smokes.push(f));
 flames.forEach((f, i) => f.style.animationDelay = (i*.04) + 's');
 
-let lit = true;
+let lit = true, litAt = 0;
 function candlesOff(){
-  if(!lit) return; lit = false;
+  if(!lit) return; lit = false; $('#relight').style.display = '';
   flames.forEach(f => {f.classList.remove('on'); f.classList.add('off')});
   glows.forEach(g => g.classList.add('off'));
   smokes.forEach(s => {s.classList.remove('go'); void s.getBBox(); s.classList.add('go')});
 }
 function candlesOn(){
-  lit = true;
+  lit = true; litAt = performance.now(); $('#relight').style.display = 'none';
   flames.forEach(f => {f.classList.remove('off'); f.classList.add('on')});
   glows.forEach(g => g.classList.remove('off'));
 }
@@ -370,7 +371,9 @@ function setStep(n){
   ban.classList.remove('in'); void ban.offsetWidth; ban.classList.add('in');
   $('#meterwrap').style.display = n === 3 ? 'flex' : 'none';
   $('#photo').classList.toggle('show', n <= 2);
+  document.body.classList.toggle('cakeon', n >= 3);
   if(n !== spokenStep){ spokenStep = n; speak(SAY[n], VKEY[n]); }
+  if(n === 3) setTimeout(() => { if(step === 3){ const p = $('#banner p'); if(p) p.textContent = 'Blow close to the microphone. If it cannot hear you, tap the cake.'; } }, 15000);
 }
 let wishMs = 0, wishDone = false, openMs = 0, hinted = false, closedAt = 0;
 function startWish(){
@@ -385,7 +388,7 @@ function blown(){
 }
 
 /* ---------- Blow detection ---------- */
-let analyser, freq, blowStart = 0; const meter = $('#meter i'), sens = $('#sens');
+let analyser, freq, blowStart = 0, base = 0, baseN = 0; const meter = $('#meter i'), sens = $('#sens');
 async function startMic(){
   const st = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
   const a = ac(); analyser = a.createAnalyser(); analyser.fftSize = 1024; analyser.smoothingTimeConstant = .6;
@@ -394,14 +397,18 @@ async function startMic(){
 function checkBlow(now){
   if(!analyser) return;
   analyser.getByteFrequencyData(freq);
-  const hz = ac().sampleRate / analyser.fftSize, lo = Math.floor(500/hz), hi = Math.floor(1500/hz);
+  const hz = ac().sampleRate / analyser.fftSize, lo = Math.max(2, Math.floor(300/hz)), hi = Math.floor(1500/hz);
   let low = 0, high = 0;
   for(let i = 1; i <= lo; i++) low += freq[i]; low /= lo;
-  for(let i = hi; i < hi+20; i++) high += freq[i]; high /= 20;
-  meter.style.width = Math.min(100, low/1.6) + '%';
-  const blowing = low > +sens.value && low > high*1.3;
+  for(let i = hi; i < hi + 20; i++) high += freq[i]; high /= 20;
+  const margin = +sens.value, over = low - base;
+  if(baseN < 45){ base = baseN ? base*.9 + low*.1 : low; baseN++; }
+  else if(over < margin*.5) base += (low - base) * .01;
+  meter.style.width = Math.max(0, Math.min(100, over / (margin*2) * 100)) + '%';
   const talking = voiceBusy || ('speechSynthesis' in window && speechSynthesis.speaking);
-  if(blowing && !talking){ if(!blowStart) blowStart = now; if(now - blowStart > BLOW_MS) blown(); } else blowStart = 0;
+  const ready = baseN >= 45 && now - Math.max(stepAt, litAt) > 1500 && (step === 3 || (step >= 4 && lit));
+  const blowing = ready && !talking && over > margin && low > 150 && low - high > 40;
+  if(blowing){ if(!blowStart) blowStart = now; if(now - blowStart > BLOW_MS) blown(); } else blowStart = 0;
   const lean = blowing && lit ? Math.min(14, (now - blowStart)/40) : 0;
   flames.forEach(f => f.style.translate = `${lean}px 0`);
 }
@@ -513,9 +520,10 @@ $('#start').onclick = async () => {
   } catch(e){ console.warn(e); note('📷 The camera or the hand/face models did not start. Allow the camera (🔒 icon next to the address) and reload. Keys still work: W, E, X, O.'); }
   document.body.classList.add('live'); faceSeenAt = performance.now(); startWish();
 };
-$('#stage').addEventListener('click', () => step === 4 && bite());
+$('#stage').addEventListener('click', () => { if(step === 3) blown(); else if(step === 4) bite(); });
 applyTheme(0);
 $('#theme').onclick = changeColor;
+$('#relight').onclick = () => candlesOn();
 const vb = $('#voice'); if(!('speechSynthesis' in window)) vb.style.display = 'none';
 const vLabel = () => vb.textContent = voiceOn ? '🔊 Voice: on' : '🔇 Voice: off'; vLabel();
 vb.onclick = () => { voiceOn = !voiceOn; if(!voiceOn) stopVoice(); vLabel(); };
